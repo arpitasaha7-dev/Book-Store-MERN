@@ -1,0 +1,152 @@
+import React, { useState } from 'react';
+import { api as axios } from "../api";
+
+const AddBook = () => {
+    const [Data, setData] = useState({
+        url: '',
+        title: '',
+        author: '',
+        price: '',
+        description: '',
+        language: '',
+    });
+
+    const headers = {
+        id: localStorage.getItem("id"),
+        authorization: `Bearer ${localStorage.getItem("token")}`,
+    };
+    const change = (e) => {
+        const { name, value } = e.target;
+        setData({
+            ...Data,
+            [name]: value
+        });
+    };
+
+    const submit = async () => {
+        try {
+            if (
+                Data.url === '' ||
+                Data.title === '' ||
+                Data.author === '' ||
+                Data.price === '' ||
+                Data.description === '' ||
+                Data.language === ''
+            ) {
+                alert("Please fill all the fields");
+            } else {
+                const response = await axios.post(
+                    "/api/v1/add-book",
+                    { ...Data, desc: Data.description },
+                    { headers }
+                );
+                setData({
+                    url: '',
+                    title: '',
+                    author: '',
+                    price: '',
+                    description: '',
+                    language: '',
+                });
+                alert(response.data.message);
+            }
+        } catch (error) {
+            alert(error.response.data.message);
+        }
+    };
+
+    return (
+        <div className="h-full min-h-screen bg-zinc-900 p-0 md:p-4 text-zinc-100">
+            <h1 className="text-3xl md:text-5xl font-semibold text-zinc-500 mb-8">
+                Add Book
+            </h1>
+            <div className="p-4 bg-zinc-800 rounded">
+                <div>
+                    <label htmlfor="" className="text-zinc-400">
+                        Image
+                    </label>
+                    <input type="text"
+                        className="w-full mt-2 bg-zinc-900 text-zinc-100 p-2outline-none"
+                        placeholder="Enter image URL"
+                        name="url"
+                        required
+                        value={Data.url}
+                        onChange={change}
+                    />
+                </div>
+                <div className="mt-4">
+                    <label htmlfor="" className="text-zinc-400">
+                        Title of book
+                    </label>
+                    <input type="text"
+                        className="w-full mt-2 bg-zinc-900 text-zinc-100 p-2 outline-none"
+                        placeholder="Enter book title"
+                        name="title"
+                        required
+                        value={Data.title}
+                        onChange={change}
+                    />
+                </div>
+                <div className="mt-4">
+                    <label htmlfor="" className="text-zinc-400">
+                        Author of the Book
+                    </label>
+                    <input type="text"
+                        className="w-full mt-2 bg-zinc-900 text-zinc-100 p-2 outline-none"
+                        placeholder="Enter author name"
+                        name="author"
+                        required
+                        value={Data.author}
+                        onChange={change}
+                    />
+                </div>
+                <div className="mt-4 flex gap-4">
+                    <div className='w-3/6'>
+                        <label htmlfor="" className="text-zinc-400">
+                            Language
+                        </label>
+                        <input type="text"
+                            className="w-full mt-2 bg-zinc-900 text-zinc-100 p-2 outline-none"
+                            placeholder="Enter language"
+                            name="language"
+                            required
+                            value={Data.language}
+                            onChange={change}
+                        />
+                    </div>
+                    <div className='w-3/6'>
+                        <label htmlfor="" className="text-zinc-400">
+                            Price
+                        </label>
+                        <input type="number"
+                            className="w-full mt-2 bg-zinc-900 text-zinc-100 p-2 outline-none"
+                            placeholder="Enter price"
+                            name="price"
+                            required
+                            value={Data.price}
+                            onChange={change}
+                        />
+                    </div>
+                    <div className="mt-4">
+                        <label htmlfor="" className="text-zinc-400">
+                            Description
+                        </label>
+                        <textarea
+                            className="w-full mt-2 bg-zinc-900 text-zinc-100 p-2 outline-none"
+                            rows="5"
+                            placeholder="Enter book description"
+                            name="description"
+                            required
+                            value={Data.description}
+                            onChange={change}
+                        />
+                    </div>
+                    <button className="mt-4 px-3 bg-blue-500 text-white font-semibold py-2 rounded hover:bg-blue-600 transition duration-300"
+                        onClick={submit}>Add Book</button>
+                </div>
+            </div>
+        </div>
+    );
+};
+
+export default AddBook;

@@ -1,0 +1,24 @@
+
+# Dependencies and build output
+node_modules/
+**/node_modules/
+dist/
+**/dist/
+build/
+**/build/
+
+# Secrets and local environment configuration
+.env
+**/.env
+.env.*
+!.env.example
+*.local
+
+# Editor and operating-system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Duplicate local copy of this project
+BOOK STORE WITH ADMIN/
